@@ -678,7 +678,7 @@ em {
 
 .bridge__text {
     white-space: nowrap;
-  font:  800 italic clamp(1.4rem, 1vw, 3.7rem) var(--f-serif) ;
+  font:  800 italic clamp(1.4rem, 1vw, 3.7rem) var(--f-jakarta) ;
     text-transform: uppercase;
 }
 
@@ -3081,6 +3081,125 @@ em {
     }
 }
 
+/*new code form dropdown */
+
+/* ==========================================
+   HTF CONTACT - CUSTOM DROPDOWN
+   ========================================== */
+
+.htf-contact__native-select {
+    position: absolute;
+    width: 1px !important;
+    height: 1px;
+    padding: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.htf-contact__field--select {
+    position: relative;
+}
+
+    .htf-contact__field--select .htf-contact__dropdown-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        min-height: 45px;
+        padding: 12px 4px 10px 0;
+        border: 0;
+        background: transparent;
+        color: var(--plum);
+        font: 400 16px/1.4 var(--f-sans);
+        text-align: left;
+        cursor: pointer;
+    }
+
+.htf-contact__dropdown-trigger:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+}
+
+.htf-contact__dropdown-placeholder {
+    color: #a69ba1;
+}
+
+.htf-contact__dropdown-arrow {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-right: 2px solid var(--plum);
+    border-bottom: 2px solid var(--plum);
+    transform: rotate(45deg);
+    transition: transform .25s ease;
+}
+
+.htf-contact__dropdown.is-open .htf-contact__dropdown-arrow {
+    transform: rotate(225deg);
+}
+
+.htf-contact__dropdown {
+    position: relative;
+}
+
+.htf-contact__dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 30;
+    width: 100%;
+    max-height: 230px;
+    padding: 7px;
+    overflow-y: auto;
+    border: 1px solid #f0e2e7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 14px 35px rgba(71, 52, 66, .12);
+}
+
+    .htf-contact__dropdown-menu[hidden] {
+        display: none;
+    }
+
+.htf-contact__dropdown-option {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--plum);
+    font: 400 14px/1.4 var(--f-sans);
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+    .htf-contact__dropdown-option:hover,
+    .htf-contact__dropdown-option:focus-visible {
+        background: #fbeaee;
+        color: var(--pink);
+        outline: none;
+    }
+
+    .htf-contact__dropdown-option.is-selected {
+        background: #f8e8ed;
+        color: var(--plum);
+        font-weight: 600;
+    }
+
+/* Remove original arrow for enhanced dropdowns */
+.htf-contact__field--select:has(.htf-contact__dropdown)::after {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .htf-contact__dropdown-menu {
+        max-height: 200px;
+    }
+}
 
 
 

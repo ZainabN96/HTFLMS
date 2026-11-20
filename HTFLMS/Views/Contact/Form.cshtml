@@ -79,42 +79,261 @@
                         <div class="htf-contact__alert" role="status">@TempData["ContactSuccess"]</div>
                     }
 
-                    <form asp-controller="Contact" asp-action="Submit" method="post" class="htf-contact__form" id="htfContactForm">
+
+                    <form asp-controller="Contact"
+                          asp-action="Submit"
+                          method="post"
+                          class="htf-contact__form"
+                          id="htfContactForm">
+
+                        @Html.AntiForgeryToken()
+
                         <input type="hidden" name="Type" value="@type" />
 
-                        <div class="htf-contact__field">
-                            <label for="htfName">NAME</label>
-                            <input type="text" id="htfName" name="Name" required maxlength="100" autocomplete="name">
-                        </div>
+                        @if (type == "student")
+                        {
+                            <div class="htf-contact__field">
+                                <label for="studentName">FULL NAME *</label>
+                                <input id="studentName" name="Name" type="text"
+                                       maxlength="100" autocomplete="name" required />
+                            </div>
 
-                        <div class="htf-contact__field">
-                            <label for="htfEmail">EMAIL</label>
-                            <input type="email" id="htfEmail" name="Email" required maxlength="150" autocomplete="email">
-                        </div>
+                            <div class="htf-contact__field">
+                                <label for="studentEmail">EMAIL *</label>
+                                <input id="studentEmail" name="Email" type="email"
+                                       maxlength="150" autocomplete="email" required />
+                            </div>
 
-                        <div class="htf-contact__field htf-contact__field--select">
-                            <label for="htfInterest">INTERESTED IN</label>
-                            <select id="htfInterest" name="InterestedIn" required>
-                                <option value="" disabled selected hidden></option>
-                                @foreach (var o in cfg.Opts)
-                                {
-                                    <option value="@o">@o</option>
-                                }
-                            </select>
-                        </div>
+                            <div class="htf-contact__field">
+                                <label for="studentPhone">PHONE NUMBER *</label>
+                                <input id="studentPhone" name="Phone" type="tel"
+                                       maxlength="20" autocomplete="tel" required />
+                            </div>
 
-                        <div class="htf-contact__field">
-                            <label for="htfEducation">CURRENT EDUCATION</label>
-                            <input type="text" id="htfEducation" name="CurrentEducation" maxlength="150">
-                        </div>
+                            <div class="htf-contact__field">
+                                <label for="studentEducation">CURRENT EDUCATION *</label>
+                                <input id="studentEducation" name="CurrentEducation"
+                                       type="text" maxlength="150" required />
+                            </div>
 
-                        <div class="htf-contact__field">
-                            <label for="htfMessage">MESSAGE</label>
-                            <textarea id="htfMessage" name="Message" rows="3" required maxlength="2000"></textarea>
-                        </div>
+                            <div class="htf-contact__field htf-contact__field--select">
+                                <label for="studentInterest">INTERESTED IN *</label>
+                                <select id="studentInterest" name="InterestedIn" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="Figma">Figma</option>
+                                    <option value="Canva">Canva</option>
+                                    <option value="Python">Python</option>
+                                    <option value="Other Course">Other Course</option>
+                                    <option value="Mentorship">Mentorship</option>
+                                    <option value="General Learning Opportunities">
+                                        General Learning Opportunities
+                                    </option>
+                                </select>
+                            </div>
 
-                        <button type="submit" class="htf-contact__send">Send message <span aria-hidden="true">&rarr;</span></button>
+                            <div class="htf-contact__field htf-contact__field--select">
+                                <label for="studentMode">PREFERRED LEARNING MODE *</label>
+                                <select id="studentMode" name="LearningMode" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="Online">Online</option>
+                                    <option value="Onsite">Onsite</option>
+                                    <option value="Either">Either</option>
+                                </select>
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="studentMessage">MESSAGE *</label>
+                                <textarea id="studentMessage" name="Message"
+                                      rows="3" maxlength="2000" required></textarea>
+                            </div>
+                        }
+
+                        else if (type == "contribute")
+                        {
+                            <div class="htf-contact__field">
+                                <label for="contributeName">FULL NAME *</label>
+                                <input id="contributeName" name="Name" type="text"
+                                       maxlength="100" autocomplete="name" required />
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="contributeEmail">EMAIL *</label>
+                                <input id="contributeEmail" name="Email" type="email"
+                                       maxlength="150" autocomplete="email" required />
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="contributePhone">PHONE NUMBER *</label>
+                                <input id="contributePhone" name="Phone" type="tel"
+                                       maxlength="20" autocomplete="tel" required />
+                            </div>
+
+                            <div class="htf-contact__field htf-contact__field--select">
+                                <label for="contributeInterest">I WANT TO CONTRIBUTE THROUGH *</label>
+                                <select id="contributeInterest" name="InterestedIn" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="Internship">Internship</option>
+                                    <option value="Employment">Employment</option>
+                                    <option value="Volunteering">Volunteering</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="contributeSkills">SKILLS / EXPERTISE *</label>
+                                <input id="contributeSkills" name="Skills"
+                                       type="text" maxlength="250"
+                                      
+                                       required />
+                            </div>
+
+                            <div class="htf-contact__field htf-contact__field--select">
+                                <label for="contributeExperience">EXPERIENCE LEVEL *</label>
+                                <select id="contributeExperience" name="ExperienceLevel" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="Student">Student</option>
+                                    <option value="Fresh Graduate">Fresh Graduate</option>
+                                    <option value="0-2 Years">0-2 Years</option>
+                                    <option value="3-5 Years">3-5 Years</option>
+                                    <option value="5+ Years">5+ Years</option>
+                                </select>
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="contributePortfolio">LINKEDIN / PORTFOLIO (OPTIONAL)</label>
+                                <input id="contributePortfolio" name="PortfolioUrl"
+                                       type="url" maxlength="500"
+                                       placeholder="https://" />
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="contributeMessage">HOW WOULD YOU LIKE TO CONTRIBUTE? *</label>
+                                <textarea id="contributeMessage" name="Message"
+                                      rows="3" maxlength="2000" required></textarea>
+                            </div>
+                        }
+
+                        else if (type == "support")
+                        {
+                            <div class="htf-contact__field">
+                                <label for="supportName">FULL NAME *</label>
+                                <input id="supportName" name="Name" type="text"
+                                       maxlength="100" autocomplete="name" required />
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="supportEmail">EMAIL *</label>
+                                <input id="supportEmail" name="Email" type="email"
+                                       maxlength="150" autocomplete="email" required />
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="supportPhone">PHONE NUMBER *</label>
+                                <input id="supportPhone" name="Phone" type="tel"
+                                       maxlength="20" autocomplete="tel" required />
+                            </div>
+
+                            <div class="htf-contact__field htf-contact__field--select">
+                                <label for="supportInterest">HOW WOULD YOU LIKE TO SUPPORT? *</label>
+                                <select id="supportInterest" name="InterestedIn" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="Creating Opportunities">
+                                        Creating Opportunities
+                                    </option>
+                                    <option value="Sponsorship">Sponsorship</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="htf-contact__field htf-contact__field--select">
+                                <label for="supportEntity">SUPPORTING AS *</label>
+                                <select id="supportEntity" name="SupporterType" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="Individual">Individual</option>
+                                    <option value="Organization">Organization</option>
+                                </select>
+                            </div>
+
+                            <div class="htf-contact__field"
+                                 id="supportOrganizationField" hidden>
+                                <label for="supportOrganization">ORGANIZATION NAME *</label>
+                                <input id="supportOrganization" name="OrganizationName"
+                                       type="text" maxlength="150" disabled />
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="supportMessage">TELL US HOW YOU'D LIKE TO HELP *</label>
+                                <textarea id="supportMessage" name="Message"
+                                      rows="3" maxlength="2000" required></textarea>
+                            </div>
+                        }
+
+                        else if (type == "partner")
+                        {
+                            <div class="htf-contact__field">
+                                <label for="partnerName">CONTACT PERSON *</label>
+                                <input id="partnerName" name="Name" type="text"
+                                       maxlength="100" autocomplete="name" required />
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="partnerEmail">WORK EMAIL *</label>
+                                <input id="partnerEmail" name="Email" type="email"
+                                       maxlength="150" autocomplete="email" required />
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="partnerPhone">PHONE NUMBER *</label>
+                                <input id="partnerPhone" name="Phone" type="tel"
+                                       maxlength="20" autocomplete="tel" required />
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="partnerOrganization">ORGANIZATION NAME *</label>
+                                <input id="partnerOrganization" name="OrganizationName"
+                                       type="text" maxlength="150" required />
+                            </div>
+
+                            <div class="htf-contact__field htf-contact__field--select">
+                                <label for="partnerOrganizationType">ORGANIZATION TYPE *</label>
+                                <select id="partnerOrganizationType"
+                                        name="OrganizationType" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="Corporate">Corporate</option>
+                                    <option value="University">University</option>
+                                    <option value="NGO / Nonprofit">NGO / Nonprofit</option>
+                                    <option value="Government">Government</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="htf-contact__field htf-contact__field--select">
+                                <label for="partnerInterest">PARTNERSHIP INTEREST *</label>
+                                <select id="partnerInterest" name="InterestedIn" required>
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="Industry Partnership">
+                                        Industry Partnership
+                                    </option>
+                                    <option value="Collaboration">Collaboration</option>
+                                    <option value="Shared Initiative">Shared Initiative</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="htf-contact__field">
+                                <label for="partnerMessage">PARTNERSHIP PROPOSAL / MESSAGE *</label>
+                                <textarea id="partnerMessage" name="Message"
+                                      rows="3" maxlength="2000" required
+                                      placeholder="Tell us about your partnership idea"></textarea>
+                            </div>
+                        }
+
+                        <button type="submit" class="htf-contact__send">
+                            Send message <span aria-hidden="true">&rarr;</span>
+                        </button>
+
                     </form>
+
                 </div>
 
             </div>
