@@ -15,6 +15,7 @@ namespace HTFLMS.Data.Services
             this.context = context;
         }
 
+
         public async Task<bool> IsAlreadyEnrolledAsync(
             int studentId,
             int courseId)
@@ -26,17 +27,27 @@ namespace HTFLMS.Data.Services
                     x.Status == "Active");
         }
 
+
         public async Task<bool> HasAnyActiveEnrollmentAsync(
             int studentId)
         {
+            var today = DateTime.UtcNow.Date;
+
             return await context.CourseEnrollments
                 .AnyAsync(x =>
                     x.StudentId == studentId &&
-                    x.Status == "Active");
+                    x.Status == "Active" &&
+                    x.Course != null &&
+                    (
+                        x.Course.BatchEndDate == null ||
+                        x.Course.BatchEndDate.Value.Date > today
+                    ));
         }
 
-        public async Task<List<int>> GetActiveStudentIdsByCourseAsync(
-            int courseId)
+
+        public async Task<List<int>>
+            GetActiveStudentIdsByCourseAsync(
+                int courseId)
         {
             return await context.CourseEnrollments
                 .Where(x =>
@@ -47,10 +58,12 @@ namespace HTFLMS.Data.Services
                 .ToListAsync();
         }
 
+
         public void Add(
             CourseEnrollment enrollment)
         {
-            context.CourseEnrollments.Add(enrollment);
+            context.CourseEnrollments.Add(
+                enrollment);
         }
     }
 }

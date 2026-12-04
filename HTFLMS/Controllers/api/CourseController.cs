@@ -37,6 +37,7 @@ namespace HTFLMS.Controllers.api
             this.logger = logger;
         }
 
+
         // =========================================
         // CREATE
         // =========================================
@@ -46,15 +47,35 @@ namespace HTFLMS.Controllers.api
             [FromForm] CourseDto dto)
         {
             if (!ModelState.IsValid)
+            {
                 return BadRequest(ModelState);
+            }
 
-            var course = mapper.Map<Course>(dto);
+            var dateValidationError =
+                ValidateCourseDates(dto);
 
-            course.BatchNumber = dto.BatchNumber;
-            course.DurationText = dto.DurationText;
+            if (dateValidationError != null)
+            {
+                return BadRequest(
+                    new APIError(
+                        400,
+                        dateValidationError));
+            }
+
+            var course =
+                mapper.Map<Course>(dto);
+
+            course.BatchNumber =
+                dto.BatchNumber;
+
+            course.DurationText =
+                dto.DurationText;
+
             course.CertificateIncluded =
                 dto.CertificateIncluded;
-            course.CreatedAt = DateTime.UtcNow;
+
+            course.CreatedAt =
+                DateTime.UtcNow;
 
             FileUploadHelper.ApplyCourseStatus(
                 course,
@@ -82,9 +103,6 @@ namespace HTFLMS.Controllers.api
 
             await uow.SaveAsync();
 
-            // Usually a newly-created course has no
-            // enrollments yet, but this keeps the rule
-            // consistent if students already exist.
             if (IsCourseAvailable(course))
             {
                 await NotifyStudentsCourseAvailableAsync(
@@ -95,9 +113,12 @@ namespace HTFLMS.Controllers.api
             {
                 message =
                     "Course created successfully.",
-                courseId = course.Id
+
+                courseId =
+                    course.Id
             });
         }
+
 
         // =========================================
         // TRAINER COURSES
@@ -162,6 +183,7 @@ namespace HTFLMS.Controllers.api
             return Ok(result);
         }
 
+
         // =========================================
         // GET ONE
         // =========================================
@@ -185,6 +207,7 @@ namespace HTFLMS.Controllers.api
             return Ok(course);
         }
 
+
         // =========================================
         // EDIT
         // =========================================
@@ -195,7 +218,20 @@ namespace HTFLMS.Controllers.api
             [FromForm] CourseDto dto)
         {
             if (!ModelState.IsValid)
+            {
                 return BadRequest(ModelState);
+            }
+
+            var dateValidationError =
+                ValidateCourseDates(dto);
+
+            if (dateValidationError != null)
+            {
+                return BadRequest(
+                    new APIError(
+                        400,
+                        dateValidationError));
+            }
 
             var course =
                 await uow.CourseService
@@ -209,24 +245,35 @@ namespace HTFLMS.Controllers.api
                         "Course not found."));
             }
 
-            // IMPORTANT:
-            // Capture availability BEFORE changing
-            // status.
+            // Capture availability BEFORE
+            // changing course status.
             var wasAvailable =
                 IsCourseAvailable(course);
 
-            course.Title = dto.Title;
-            course.Category = dto.Category;
-            course.Description = dto.Description;
-            course.TrainerId = dto.TrainerId;
+            course.Title =
+                dto.Title;
+
+            course.Category =
+                dto.Category;
+
+            course.Description =
+                dto.Description;
+
+            course.TrainerId =
+                dto.TrainerId;
+
             course.BatchStartDate =
                 dto.BatchStartDate;
+
             course.BatchEndDate =
                 dto.BatchEndDate;
+
             course.BatchNumber =
                 dto.BatchNumber;
+
             course.DurationText =
                 dto.DurationText;
+
             course.CertificateIncluded =
                 dto.CertificateIncluded;
 
@@ -259,8 +306,8 @@ namespace HTFLMS.Controllers.api
             var isAvailableNow =
                 IsCourseAvailable(course);
 
-            // Notify only when the course becomes
-            // available.
+            // Notify only when course changes
+            // from unavailable to available.
             if (!wasAvailable &&
                 isAvailableNow)
             {
@@ -272,9 +319,12 @@ namespace HTFLMS.Controllers.api
             {
                 message =
                     "Course updated successfully.",
-                courseId = course.Id
+
+                courseId =
+                    course.Id
             });
         }
+
 
         // =========================================
         // DELETE
@@ -346,6 +396,7 @@ namespace HTFLMS.Controllers.api
             });
         }
 
+
         // =========================================
         // ADMIN ALL COURSES
         // =========================================
@@ -390,6 +441,7 @@ namespace HTFLMS.Controllers.api
 
             return Ok(result);
         }
+
 
         // =========================================
         // ADMIN ACTIVE / INACTIVE
@@ -444,6 +496,30 @@ namespace HTFLMS.Controllers.api
             });
         }
 
+
+        // =========================================
+        // COURSE DATE VALIDATION
+        // =========================================
+
+        private static string? ValidateCourseDates(
+            CourseDto dto)
+        {
+            if (!dto.BatchEndDate.HasValue)
+            {
+                return null;
+            }
+
+            if (dto.BatchEndDate.Value.Date <=
+                dto.BatchStartDate.Date)
+            {
+                return
+                    "Batch end date must be after the batch start date.";
+            }
+
+            return null;
+        }
+
+
         // =========================================
         // COURSE AVAILABILITY
         // =========================================
@@ -455,6 +531,7 @@ namespace HTFLMS.Controllers.api
                 course.IsActive &&
                 course.IsPublished;
         }
+
 
         // =========================================
         // COURSE AVAILABLE NOTIFICATION
@@ -469,8 +546,8 @@ namespace HTFLMS.Controllers.api
                 var course =
                     await context.Courses
                         .AsNoTracking()
-                        .FirstOrDefaultAsync(x =>
-                            x.Id == courseId);
+                        .FirstOrDefaultAsync(
+                            x => x.Id == courseId);
 
                 if (course == null ||
                     !IsCourseAvailable(course))
@@ -490,13 +567,16 @@ namespace HTFLMS.Controllers.api
                         .ToListAsync();
 
                 if (!enrollments.Any())
+                {
                     return;
+                }
 
                 var studentIds =
                     enrollments
                         .Select(x => x.StudentId)
                         .Distinct()
                         .ToList();
+
 
                 // =================================
                 // IN-APP + SIGNALR
@@ -520,12 +600,12 @@ namespace HTFLMS.Controllers.api
                         courseId);
                 }
 
+
                 // =================================
                 // EMAIL
                 // =================================
 
-                foreach (var enrollment
-                    in enrollments)
+                foreach (var enrollment in enrollments)
                 {
                     var student =
                         enrollment.Student;
@@ -563,8 +643,9 @@ namespace HTFLMS.Controllers.api
             }
             catch (Exception ex)
             {
-                // Course publish/update must remain
-                // successful even if notification fails.
+                // Course create/edit/publish should
+                // remain successful even if the
+                // notification process fails.
                 logger.LogError(
                     ex,
                     "Course available notification process failed. CourseId: {CourseId}",

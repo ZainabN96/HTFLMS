@@ -72,14 +72,14 @@
     text-transform: uppercase;
     color: var(--text);
     background: #fff;
-    border: 1px solid #ece4e7;
+/*    border: 1px solid #ece4e7;*/
     padding: 8px 14px;
     border-radius: 999px;
 }
 
 .ab-eyebrow-pill--soft {
-    background: var(--rose-soft);
-    border-color: #ecd5dc;
+/*    background: var(--rose-soft);
+    border-color: #ecd5dc;*/
     color: var(--rose-dark);
 }
 

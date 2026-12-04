@@ -656,9 +656,10 @@ em {
 .bridge {
     --bridge-bg: var(--plum);
     background: #c9828f33;
-    color: #493943;
+    color: #bfb4bb;
+/*    #493943;*/
     overflow: hidden;
-    height:  clamp(25px, 3.8vw, 61px);
+    height: clamp(25px, 3.8vw, 61px);
     display: flex;
     align-items: center;
 }
